@@ -2,6 +2,11 @@
 
 Find shared working hours across time zones, with daylight saving and overnight shifts.
 
+Open the [two-week meeting guide](meetings.md) for four pairs of cities.
+Each row translates a shared weekday window into both local times.
+GitHub Actions refreshes the guide on selected days. Run `python maintenance.py`
+to rebuild it for today or edit `TEAMS` for your own daytime shifts.
+
 Find time for a 45-minute meeting between London and Bengaluru.
 
 ```sh

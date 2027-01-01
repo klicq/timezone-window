@@ -1,0 +1,33 @@
+name: Project refresh
+on:
+  schedule:
+    - cron: '28 2,10 * * *'
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: Generate and test the next edition without publishing
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: project-refresh
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.repository == 'klicq/timezone-window' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 100
+      - name: Preview a new edition
+        if: inputs.preview == true
+        run: python3 rotation.py --preview "$(date -d tomorrow +%F)"
+      - name: Check selection and publish tested changes
+        if: inputs.preview != true
+        run: python3 rotation.py --publish
